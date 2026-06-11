@@ -1,7 +1,7 @@
 {
   "scripts": {
     "start": "node scripts/serve.js",
-    "validate:data": "node ../scripts/validate-data.js"
+    "validate:data": "node scripts/validate-data.js"
   },
   "devDependencies": {}
 }

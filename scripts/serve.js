@@ -2,7 +2,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 
-const rootDir = path.resolve(__dirname, "..", "..");
+const rootDir = path.resolve(__dirname, "..");
 const preferredPort = Number(process.env.PORT || 5174);
 
 const mimeTypes = {
@@ -19,9 +19,16 @@ const mimeTypes = {
 
 function resolveRequestPath(urlPath) {
   const cleanPath = decodeURIComponent((urlPath || "/").split("?")[0]);
-  const relativePath = cleanPath === "/" ? "index.html" : cleanPath.replace(/^\/+/, "");
-  const filePath = path.resolve(rootDir, relativePath);
+  let relativePath = cleanPath === "/" ? "index.html" : cleanPath.replace(/^\/+/, "");
 
+  // Preserve the previous local URL while serving this repository as its own root.
+  if (relativePath === "哲学" || relativePath === "哲学/") {
+    relativePath = "index.html";
+  } else if (relativePath.startsWith("哲学/")) {
+    relativePath = relativePath.slice("哲学/".length);
+  }
+
+  const filePath = path.resolve(rootDir, relativePath);
   return filePath.startsWith(rootDir) ? filePath : null;
 }
 
@@ -62,7 +69,7 @@ function listen(port) {
   });
 
   server.listen(port, "127.0.0.1", () => {
-    console.log(`本地页面已启动：http://127.0.0.1:${port}/哲学/index.html`);
+    console.log(`本地页面已启动：http://127.0.0.1:${port}/`);
   });
 }
 

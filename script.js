@@ -10,10 +10,10 @@ const state = {
 };
 
 const dataPaths = {
-  questions: "../src/data/questions.json",
-  results: "../src/data/results.json",
-  variantMap: "../src/data/variantMap.json",
-  scoringRules: "../src/data/scoringRules.json",
+  questions: "./src/data/questions.json",
+  results: "./src/data/results.json",
+  variantMap: "./src/data/variantMap.json",
+  scoringRules: "./src/data/scoringRules.json",
 };
 
 const imageAssets = {
